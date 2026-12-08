@@ -216,7 +216,8 @@ function showModel(job, data, a, j0) {
   if (a.bolts) chips.push(`<span><i class="sw" style="background:var(--bolt)"></i>bolts ×${a.bolts}</span>`);
   if (kinds.has('weld')) chips.push(`<span><i class="sw" style="background:var(--weld)"></i>welds</span>`);
   $('parts').innerHTML = chips.join('');
-  $('note').textContent = `From the SDS2 model issued with Trans ${data.trans} (${data.issued}). For viewing only – the shop drawing governs all dimensions.`;
+  const ai = data.assemblies[Object.keys(data.assemblies).find(m => m.toLowerCase() === String(a.mark).toLowerCase())] || {};
+  $('note').textContent = `From the SDS2 model issued with Trans ${ai.trans || data.trans} (${ai.issued || data.issued}). For viewing only – the shop drawing governs all dimensions.`;
 }
 
 function showWhole(job, data, md) {
