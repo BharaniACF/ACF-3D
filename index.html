@@ -285,12 +285,13 @@ async function route() {
     const h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
     const j = index.find(j => h.startsWith(j.job + '-'));
     if (!j) return showPicker(h ? `No assembly found for “${h}”.` : '');
-    const data = await getJSON(`data/${j.job}.json`);
-    if (h === j.job + '-model') return showWhole(j.job, data, await getJSON(`data/${j.job}-model.json`));
+    const B = j.base || '';   // jobs kept in a client / big-job repo (10-Dec-26): their data is loaded from that site
+    const data = await getJSON(`${B}data/${j.job}.json`);
+    if (h === j.job + '-model') return showWhole(j.job, data, await getJSON(`${B}data/${j.job}-model.json`));
     const mark = Object.keys(data.assemblies).find(m => slug(j.job, m) === h);
     if (!mark) return showPicker(`${j.job}: no assembly “${h.slice(j.job.length + 1)}” in this release.`);
     // split jobs (26-Nov-26): data/<job>.json holds marks + parts only; the meshes are in data/<job>/<mark>.json
-    const a = data.split ? await getJSON(`data/${j.job}/${h.slice(j.job.length + 1)}.json`) : data.assemblies[mark];
+    const a = data.split ? await getJSON(`${B}data/${j.job}/${h.slice(j.job.length + 1)}.json`) : data.assemblies[mark];
     showModel(j.job, data, a, j);
   } catch (e) {
     showPicker(''); $('joblist').innerHTML = '<p class="note">The models could not load. Reload the page; if it keeps failing, tell the detailing office.</p>';
